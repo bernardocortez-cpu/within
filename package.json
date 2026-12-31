@@ -9,7 +9,7 @@
     "@maplibre/maplibre-react-native": "^11.5.0",
     "@react-native-google-signin/google-signin": "^17.0.0",
     "@react-native-masked-view/masked-view": "0.3.2",
-    "@supabase/supabase-js": "^2.117.2",
+    "@supabase/supabase-js": "^2.121.0",
     "expo": "~57.0.34",
     "expo-apple-authentication": "~57.0.2",
     "expo-asset": "~57.0.21",
