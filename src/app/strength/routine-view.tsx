@@ -41,6 +41,7 @@ export default function RoutineViewScreen() {
   return (
     <WellnessScreen
       title={routine.data.name}
+      compact
       footer={
         <PrimaryAction
           label={s.edit}

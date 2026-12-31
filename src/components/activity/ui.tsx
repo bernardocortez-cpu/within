@@ -12,10 +12,10 @@ const s = strings({
 });
 
 type Icon = ComponentProps<typeof Ionicons>['name'];
-export function ActivityHeader({ title, back = false, action }: { title: string; back?: boolean; action?: { icon: Icon; label: string; onPress: () => void } }) {
+export function ActivityHeader({ title, back = false, compact = false, action }: { title: string; back?: boolean; compact?: boolean; action?: { icon: Icon; label: string; onPress: () => void } }) {
   const theme = useAppTheme();
   const styles = useAppThemeStyles(baseStyles);
-  return <View style={styles.header}>
+  return <View style={[styles.header, compact && styles.compact]}>
     <BrandHeader />
     <View style={styles.heading}>
       {back && <Pressable accessibilityRole="button" accessibilityLabel={s.back} onPress={() => goBack()} style={styles.back}><Ionicons name="chevron-back-outline" size={24} color={theme.text} /></Pressable>}
@@ -46,6 +46,7 @@ export const activityStyles = StyleSheet.create({
 });
 const baseStyles = StyleSheet.create({
   header: { paddingHorizontal: 20, paddingBottom: 20, gap: 16 },
+  compact: { paddingBottom: 10, gap: 2 },
   heading: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   title: { flex: 1, color: theme.text, fontSize: 31, fontWeight: '600', letterSpacing: -1 },
   action: { width: 44, height: 44, borderRadius: 22, ...softButton, justifyContent: 'center', alignItems: 'center' },

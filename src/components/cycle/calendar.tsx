@@ -94,6 +94,6 @@ const makeStyles = (p: BodyPalette) => StyleSheet.create({
   item: { flexShrink: 1, flexDirection: 'row', alignItems: 'center', gap: 6 },
   swatch: { width: 12, height: 12, borderRadius: 6, borderWidth: 2 },
   symptomSwatch: { borderWidth: 0, backgroundColor: p.secondaryText },
-  heart: { width: 12, height: 14, textAlign: 'center' },
+  heart: { marginHorizontal: -1 },
   legendText: { flexShrink: 1, color: p.secondaryText, fontSize: 12 },
 });

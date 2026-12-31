@@ -8,7 +8,7 @@ import {
   TextInput,
   View,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { ActivityHeader, activityStyles as base } from "../activity/ui";
 import { appTheme as theme, DARK_CARD, useAppTheme, useAppThemeStyles, softButton, softFinish, softPrimary } from "@/theme/app-theme";
@@ -99,12 +99,15 @@ export function WellnessScreen({
   footer,
   scrollToEndRequest,
   scrollEnabled = true,
+  compact = false,
 }: {
   title: string;
   children: ReactNode;
   footer?: ReactNode;
   scrollToEndRequest?: number;
   scrollEnabled?: boolean;
+  /** More room for the content: the title closer to the top and the footer closer to the bottom edge. */
+  compact?: boolean;
   action?: {
     icon: React.ComponentProps<typeof Ionicons>["name"];
     label: string;
@@ -113,6 +116,7 @@ export function WellnessScreen({
 }) {
   const theme = useAppTheme();
   const ui = useAppThemeStyles(uiBase);
+  const insets = useSafeAreaInsets();
   const scrollViewRef = useRef<ScrollView | null>(null);
   useEffect(() => {
     if (!scrollToEndRequest) return;
@@ -122,8 +126,8 @@ export function WellnessScreen({
     return () => cancelAnimationFrame(frame);
   }, [scrollToEndRequest]);
   return (
-    <SafeAreaView style={ui.root} edges={["top", "bottom", "left", "right"]}>
-      <ActivityHeader title={title} back action={action} />
+    <SafeAreaView style={ui.root} edges={compact ? ["top", "left", "right"] : ["top", "bottom", "left", "right"]}>
+      <ActivityHeader title={title} back compact={compact} action={action} />
       <KeyboardAvoidingView
         style={{ flex: 1 }}
         behavior="padding"
@@ -143,7 +147,7 @@ export function WellnessScreen({
             style={{
               paddingHorizontal: 20,
               paddingTop: 12,
-              paddingBottom: 12,
+              paddingBottom: compact ? Math.max(insets.bottom - 12, 12) : 12,
               borderTopWidth: StyleSheet.hairlineWidth,
               borderTopColor: theme.border,
               backgroundColor: theme.background,
