@@ -1,0 +1,35 @@
+{
+  "name": "within-server",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "start": "node src/main.ts",
+    "dev": "node --env-file=.env --watch src/main.ts",
+    "migrate": "node src/migrate.ts",
+    "openapi": "node api/write.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --test-timeout=120000 \"tests/*.test.ts\"",
+    "role-password": "node src/role-password.ts",
+    "check": "node tests/live.ts",
+    "bench": "node tests/bench.ts"
+  },
+  "dependencies": {
+    "@fastify/compress": "^9.4.3",
+    "@fastify/rate-limit": "^11.3.1",
+    "@fastify/type-provider-typebox": "^6.3.1",
+    "@supabase/supabase-js": "^2.117.2",
+    "fastify": "^5.12.10",
+    "jose": "^6.3.1",
+    "pg": "^8.23.1",
+    "typebox": "^1.4.13"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.23.1",
+    "embedded-postgres": "17.12.0-beta.19",
+    "typescript": "~6.0.3"
+  }
+}

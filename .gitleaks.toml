@@ -1,0 +1,7 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Names of storage keys, not secrets"
+regexTarget = "match"
+regexes = ['''KEY = '(horus|within)\.[a-z.-]+\.v\d+'''']

@@ -1,0 +1,8 @@
+{
+  "confirmation": "{{$l:=.Data.language}}{{if eq $l \"pt\"}}Confirma o teu email{{else if eq $l \"es\"}}Confirma tu correo{{else if eq $l \"fr\"}}Confirme ton e-mail{{else if eq $l \"de\"}}E-Mail bestätigen{{else if eq $l \"it\"}}Conferma email{{else}}Confirm your email{{end}}",
+  "recovery": "{{$l:=.Data.language}}{{if eq $l \"pt\"}}Repor palavra-passe{{else if eq $l \"es\"}}Nueva contraseña{{else if eq $l \"fr\"}}Nouveau mot de passe{{else if eq $l \"de\"}}Neues Passwort{{else if eq $l \"it\"}}Nuova password{{else}}Reset your password{{end}}",
+  "magic_link": "{{$l:=.Data.language}}{{if eq $l \"pt\"}}Entrar na Within{{else if eq $l \"es\"}}Entra en Within{{else if eq $l \"fr\"}}Connexion à Within{{else if eq $l \"de\"}}Bei Within anmelden{{else if eq $l \"it\"}}Accedi a Within{{else}}Sign in to Within{{end}}",
+  "invite": "{{$l:=.Data.language}}{{if eq $l \"pt\"}}Convite da Within{{else if eq $l \"es\"}}Invitación a Within{{else if eq $l \"fr\"}}Invitation à Within{{else if eq $l \"de\"}}Within-Einladung{{else if eq $l \"it\"}}Invito a Within{{else}}Your invitation{{end}}",
+  "email_change": "{{$l:=.Data.language}}{{if eq $l \"pt\"}}Confirma o novo email{{else if eq $l \"es\"}}Confirma tu correo{{else if eq $l \"fr\"}}Confirme ton e-mail{{else if eq $l \"de\"}}E-Mail bestätigen{{else if eq $l \"it\"}}Conferma email{{else}}Confirm new email{{end}}",
+  "reauthentication": "{{$l:=.Data.language}}{{if eq $l \"pt\"}}Código da Within{{else if eq $l \"es\"}}Código de Within{{else if eq $l \"fr\"}}Code Within{{else if eq $l \"de\"}}Within-Code{{else if eq $l \"it\"}}Codice Within{{else}}Your Within code{{end}}"
+}

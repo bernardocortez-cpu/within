@@ -1,0 +1,5 @@
+.vercel
+.env*
+/public/
+# Written by scripts/get-exercises.mjs.
+/src/img/deadlift-*.webp

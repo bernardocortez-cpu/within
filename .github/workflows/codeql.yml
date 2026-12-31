@@ -1,0 +1,55 @@
+name: CodeQL
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '23 5 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    name: Security analysis
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      security-events: write
+      # Only asked for while the repository is private.
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [javascript-typescript, actions]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+          queries: security-extended
+      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
+        with:
+          # GitHub only takes the results of public repositories. Until then they are shown, and stop the run, here.
+          upload: ${{ github.event.repository.private && 'never' || 'always' }}
+          output: results
+      - if: github.event.repository.private
+        # Looked at one by one on 31 December 2026, and none is a fault: anything else stops the run.
+        env:
+          KNOWN: |
+            js/bad-code-sanitization website/build.mjs
+            js/bad-tag-filter website/build.mjs
+            js/clear-text-logging server/src/role-password.ts
+            js/file-system-race scripts/get-exercises.mjs
+            js/incomplete-sanitization src/components/login-screen.tsx
+            js/incomplete-url-substring-sanitization server/tests/phone.mjs
+            js/insecure-randomness server/tests/bench.ts
+        run: |
+          jq -r '.runs[].results[] | "\(.ruleId) \(.locations[0].physicalLocation | "\(.artifactLocation.uri):\(.region.startLine)") \(.message.text)"' results/*.sarif > all.txt
+          echo "$KNOWN" | sed '/^$/d' > known.txt
+          ! grep -vFf known.txt all.txt

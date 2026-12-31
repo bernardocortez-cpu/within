@@ -1,0 +1,13 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "Erlaubt Within, Barcodes von Lebensmitteln zu lesen.",
+    "NSPhotoLibraryAddUsageDescription": "Within speichert die Bilder, die du exportierst, in Fotos.",
+    "NSPhotoLibraryUsageDescription": "Erlaubt Within, dein Profilfoto auszuwählen.",
+    "NSLocationWhenInUseUsageDescription": "Within verwendet deinen genauen Standort, um deine Trainings aufzuzeichnen und die Route zu zeichnen.",
+    "NSLocationAlwaysAndWhenInUseUsageDescription": "Within zeichnet deine Route während einer Aktivität weiter auf, auch bei gesperrtem Bildschirm. Die Aufzeichnung endet, wenn du das Training speicherst.",
+    "NSLocationAlwaysUsageDescription": "Within zeichnet deine Route während einer Aktivität weiter auf, auch bei gesperrtem Bildschirm. Die Aufzeichnung endet, wenn du das Training speicherst.",
+    "NSMotionUsageDescription": "Within verwendet die Bewegungsdaten deines Telefons nicht.",
+    "NSHealthShareUsageDescription": "Within liest aus der Health-App Schlaf, Herzfrequenz (auch in Ruhe) und ihre Variabilität, Atmung, Blutsauerstoff, Handgelenktemperatur, Schritte, Aktivitätsenergie, Trainingsminuten und Trainings, um Schlaf, Erholung, Belastung, Stress und Energie zu berechnen. Wenn du den Menstruationszyklus aktivierst, liest die App auch deine Periodeneinträge. Die App schreibt nichts in Health.",
+    "NSHealthUpdateUsageDescription": "Within liest nur Daten aus der Health-App und schreibt nichts hinein."
+  }
+}

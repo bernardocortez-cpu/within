@@ -1,0 +1,19 @@
+name: Bug
+description: Something does not work as it should
+body:
+  - type: markdown
+    attributes:
+      value: This page is public. Leave out health data, emails and screenshots with personal details. For a security problem, follow SECURITY.md instead.
+  - type: textarea
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Steps to see it again
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: iPhone model, iOS version and app version

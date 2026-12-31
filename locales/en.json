@@ -1,0 +1,13 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "Allows Within to read food barcodes.",
+    "NSPhotoLibraryAddUsageDescription": "Within saves to Photos the images you choose to export.",
+    "NSPhotoLibraryUsageDescription": "Allows Within to choose your profile photo.",
+    "NSLocationWhenInUseUsageDescription": "Within uses your precise location to record your workouts and draw the route.",
+    "NSLocationAlwaysAndWhenInUseUsageDescription": "Within keeps recording your route during an activity, even with the screen locked. Recording ends when you save the workout.",
+    "NSLocationAlwaysUsageDescription": "Within keeps recording your route during an activity, even with the screen locked. Recording ends when you save the workout.",
+    "NSMotionUsageDescription": "Within does not use your phone’s motion data.",
+    "NSHealthShareUsageDescription": "Within reads sleep, heart rate (including resting) and its variability, breathing, blood oxygen, wrist temperature, steps, active energy, exercise minutes and workouts from the Health app to calculate Sleep, Recovery, Strain, Stress and Energy. If you turn on the menstrual cycle, it also reads your period records. It writes nothing to the Health app.",
+    "NSHealthUpdateUsageDescription": "Within only reads data from the Health app and writes nothing to it."
+  }
+}
