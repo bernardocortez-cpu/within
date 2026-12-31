@@ -1,0 +1,31 @@
+# The server on DigitalOcean App Platform: one small copy, near the database, that starts again with every push to main.
+#   doctl apps create --spec server/.do/app.yaml
+# The values marked SECRET are given in the control panel, never here. What each one is: server/.env.example
+name: within-api
+region: ams
+services:
+  - name: api
+    github:
+      repo: bernardocortez-cpu/within
+      branch: main
+      deploy_on_push: true
+    source_dir: server
+    dockerfile_path: server/Dockerfile
+    http_port: 3000
+    instance_count: 1
+    instance_size_slug: apps-s-1vcpu-0.5gb
+    health_check:
+      http_path: /health/live
+    termination:
+      grace_period_seconds: 30
+    envs:
+      - { key: SUPABASE_URL, scope: RUN_TIME, value: "https://YOUR_PROJECT.supabase.co" }
+      # Cloudflare and the balancer of DigitalOcean: the address that people send themselves is ignored.
+      - { key: TRUST_PROXY, scope: RUN_TIME, value: "2" }
+      - { key: DATABASE_URL, scope: RUN_TIME, type: SECRET }
+      - { key: DATABASE_CA_CERT, scope: RUN_TIME, type: SECRET }
+      - { key: SUPABASE_SECRET_KEY, scope: RUN_TIME, type: SECRET }
+      - { key: APPLE_TEAM_ID, scope: RUN_TIME, type: SECRET }
+      - { key: APPLE_KEY_ID, scope: RUN_TIME, type: SECRET }
+      - { key: APPLE_PRIVATE_KEY, scope: RUN_TIME, type: SECRET }
+      - { key: APPLE_CLIENT_ID, scope: RUN_TIME, type: SECRET }

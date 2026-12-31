@@ -1,0 +1,47 @@
+{{ $l := printf "%v" .Data.language }}<!doctype html>
+<html lang="{{ if eq $l "pt" }}pt-PT{{ else if eq $l "es" }}es{{ else if eq $l "fr" }}fr{{ else if eq $l "de" }}de{{ else if eq $l "it" }}it{{ else }}en{{ end }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Within</title>
+<style>
+  @media (prefers-color-scheme: dark) {
+    .bg { background: #0B0C0E !important; }
+    .card { background: #1C1E23 !important; }
+    .head { background: #FFFFFF !important; }
+    .head-light { display: none !important; }
+    .head-dark { display: block !important; }
+    .text { color: #F7F9FC !important; }
+    .muted { color: #A5AFBF !important; }
+    .btn { background: #FFFFFF !important; }
+    .btnlink { color: #080B10 !important; }
+    .code { background: #131417 !important; border-color: #2A2D34 !important; color: #F7F9FC !important; }
+  }
+</style>
+</head>
+<body class="bg" style="margin:0;padding:0;background:#F5F6F8;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="bg" style="background:#F5F6F8;">
+  <tr><td align="center" style="padding:32px 16px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;">
+      <tr><td class="head" align="center" style="background:#000000;border-radius:24px 24px 0 0;">
+        <img class="head-light" src="https://bewithin.eu/email-header.png" alt="within" width="520" style="display:block;width:100%;max-width:520px;height:auto;border:0;border-radius:24px 24px 0 0;font-family:Helvetica,Arial,sans-serif;font-size:32px;font-weight:700;line-height:120px;color:#FFFFFF;">
+        <img class="head-dark" src="https://bewithin.eu/email-header-dark.png" alt="" width="520" style="display:none;width:100%;max-width:520px;height:auto;border:0;border-radius:24px 24px 0 0;font-family:Helvetica,Arial,sans-serif;font-size:32px;font-weight:700;line-height:120px;color:#FFFFFF;">
+      </td></tr>
+      <tr><td class="card" style="background:#FFFFFF;border-radius:0 0 24px 24px;padding:36px 32px;">
+        <h1 class="text" style="margin:0 0 12px;font-family:Helvetica,Arial,sans-serif;font-size:26px;line-height:32px;font-weight:700;letter-spacing:-0.4px;color:#101216;">{{ if eq $l "pt" }}Confirma o teu email{{ else if eq $l "es" }}Confirma tu correo{{ else if eq $l "fr" }}Confirme ton e-mail{{ else if eq $l "de" }}Bestätige deine E-Mail-Adresse{{ else if eq $l "it" }}Conferma la tua email{{ else }}Confirm your email{{ end }}</h1>
+        <p class="muted" style="margin:0 0 24px;font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:24px;color:#626975;">{{ if eq $l "pt" }}Obrigado por criares uma conta na Within. Carrega no botão para confirmares o teu endereço e começares a usar a app.{{ else if eq $l "es" }}Gracias por crear una cuenta en Within. Pulsa el botón para confirmar tu dirección y empezar a usar la app.{{ else if eq $l "fr" }}Merci d’avoir créé un compte Within. Appuie sur le bouton pour confirmer ton adresse et commencer à utiliser l’app.{{ else if eq $l "de" }}Danke, dass du ein Within-Konto erstellt hast. Tippe auf den Button, um deine Adresse zu bestätigen und die App zu nutzen.{{ else if eq $l "it" }}Grazie per aver creato un account Within. Tocca il pulsante per confermare il tuo indirizzo e iniziare a usare l’app.{{ else }}Thanks for creating a Within account. Tap the button to confirm your address and start using the app.{{ end }}</p>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 24px;">
+          <tr><td class="btn" align="center" style="background:#101216;border-radius:999px;">
+            <a href="{{ .ConfirmationURL }}" class="btnlink" style="display:inline-block;padding:16px 28px;font-family:Helvetica,Arial,sans-serif;font-size:16px;font-weight:600;color:#FFFFFF;text-decoration:none;">{{ if eq $l "pt" }}Confirmar email{{ else if eq $l "es" }}Confirmar correo{{ else if eq $l "fr" }}Confirmer l’e-mail{{ else if eq $l "de" }}E-Mail bestätigen{{ else if eq $l "it" }}Conferma email{{ else }}Confirm email{{ end }}</a>
+          </td></tr>
+        </table>
+        <p class="muted" style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:13px;line-height:20px;color:#626975;">{{ if eq $l "pt" }}Se não criaste esta conta, ignora este email.{{ else if eq $l "es" }}Si no has creado esta cuenta, ignora este correo.{{ else if eq $l "fr" }}Si tu n’as pas créé ce compte, ignore cet e-mail.{{ else if eq $l "de" }}Falls du dieses Konto nicht erstellt hast, ignoriere diese E-Mail.{{ else if eq $l "it" }}Se non hai creato questo account, ignora questa email.{{ else }}If you didn’t create this account, ignore this email.{{ end }}</p>
+      </td></tr>
+      <tr><td align="center" class="muted" style="padding:24px 0 0;font-family:Helvetica,Arial,sans-serif;font-size:12px;line-height:18px;color:#727985;">Within · <a href="https://bewithin.eu" class="muted" style="color:#727985;">bewithin.eu</a></td></tr>
+    </table>
+  </td></tr>
+</table>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "Permite à Within ler códigos de barras de alimentos.",
+    "NSPhotoLibraryAddUsageDescription": "A Within guarda nas Fotografias as imagens que escolheres exportar.",
+    "NSPhotoLibraryUsageDescription": "Permite à Within escolher a tua foto de perfil.",
+    "NSLocationWhenInUseUsageDescription": "A Within usa a tua localização precisa para registar os teus treinos e desenhar o percurso.",
+    "NSLocationAlwaysAndWhenInUseUsageDescription": "A Within continua a registar o teu percurso durante uma atividade, mesmo com o ecrã bloqueado. A gravação termina quando guardas o treino.",
+    "NSLocationAlwaysUsageDescription": "A Within continua a registar o teu percurso durante uma atividade, mesmo com o ecrã bloqueado. A gravação termina quando guardas o treino.",
+    "NSMotionUsageDescription": "A Within não usa os dados de movimento do telemóvel.",
+    "NSHealthShareUsageDescription": "A Within lê da app Saúde o sono, a frequência cardíaca (também em repouso) e a sua variabilidade, a respiração, o oxigénio no sangue, a temperatura do pulso, os passos, a energia ativa, os minutos de exercício e os treinos para calcular o Sono, a Recuperação, o Esforço, o Stress e a Energia. Se ativares o ciclo menstrual, lê também os registos de menstruação. Não escreve nada na app Saúde.",
+    "NSHealthUpdateUsageDescription": "A Within só lê dados da app Saúde e não escreve nada nela."
+  }
+}
