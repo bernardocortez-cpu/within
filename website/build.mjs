@@ -44,7 +44,7 @@ ${langs.map(l => `<link rel="alternate" hreflang="${l}" href="${SITE}${path(l, p
 <main>
 ${body}
 </main>
-<footer><nav aria-label="Language">${langs.map(l => `<a lang="${l}" hreflang="${l}" href="${path(l, page)}"${l === lang ? ' aria-current="true"' : ''}>${extra[l].lang}</a>`).join('')}</nav>${page === 'support' ? `<p>${CREDIT[lang]} <a href="https://repdb.co" rel="noopener">RepDB (repdb.co)</a></p>` : ''}<p>© 2026 Within</p></footer>
+<footer><nav aria-label="Language">${langs.map(l => `<a lang="${l}" hreflang="${l}" href="${path(l, page)}"${l === lang ? ' aria-current="true"' : ''}>${extra[l].lang}</a>`).join('')}</nav>${page === 'support' ? `<p>${CREDIT[lang]} <a href="https://repdb.co" rel="noopener">RepDB (repdb.co)</a></p>` : ''}<p>© 2027 Within</p></footer>
 </body>
 </html>
 `;
